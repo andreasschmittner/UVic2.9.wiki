@@ -1,3 +1,17 @@
+MOBI works with C++ preprocessor commands that start with `# if defined OPTION` statements, which can be used to switch on and off parts of the code in the *.F files. Compiling the UVic model involves `mk e`, which uses options in the **mk.in** file to select code and copy it into the *\code* subdirectory. Currently there are the following MOBI related options available.
+> O_npzd
+> O_npzd_alk
+O_npzd_caco3
+#O_kk_ballast
+O_npzd_nitrogen
+O_npzd_nitrogen_15
+O_npzd_iron
+O_npzd_iron_diagnostics
+#O_npzd_no_vflux
+O_npzd_o2
+O_save_npzd
+#O_npzd_extra_diagnostics
+
 MOBI code is contained in two files **npzd_src.F** and **npzd.h**. 
 
 **npzd.h** contains indices and parameters shared by different routines.
@@ -8,6 +22,8 @@ It is structured as a vertical column model with three subroutines. <p>
 3. **mobi_src** calculates sources and sink terms for one vertical grid box
 
 In UVic **mobi_init** is called by **set_mom.F** and **mobi_driver** is called by **tracer.F**.
+
+
 
 
 

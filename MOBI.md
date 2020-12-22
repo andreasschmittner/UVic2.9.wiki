@@ -1,4 +1,4 @@
-### OPTIONS
+### Options
 MOBI works with C++ preprocessor commands that start with `# if defined OPTION` statements, which can be used to switch on and off parts of the code in the *.F files. Compiling the UVic model involves `mk e`, which uses options in the **mk.in** file to select code and copy it into the *\code* subdirectory. Currently there are the following MOBI related options available.
 ```O_npzd 
 O_npzd_alk
@@ -16,6 +16,8 @@ O_save_npzd
 #O_mtlm_carbon_13
 #O_mtlm_carbon_14
 ```
+
+### Basic Files and Code Structure
 MOBI code is contained in two files **npzd_src.F** and **npzd.h**. 
 
 **npzd.h** contains indices and parameters shared by different routines.

@@ -1,2 +1,4 @@
 Welcome to the UVic2.9 wiki!
-MOBI
+How to use UVic
+MOBI documentation
+

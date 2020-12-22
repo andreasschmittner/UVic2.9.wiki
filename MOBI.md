@@ -1,8 +1,8 @@
 MOBI works with C++ preprocessor commands that start with `# if defined OPTION` statements, which can be used to switch on and off parts of the code in the *.F files. Compiling the UVic model involves `mk e`, which uses options in the **mk.in** file to select code and copy it into the *\code* subdirectory. Currently there are the following MOBI related options available.
 > O_npzd <p>
-O_npzd_alk
-O_npzd_caco3
-#O_kk_ballast
+O_npzd_alk <p>
+O_npzd_caco3 <p>
+#O_kk_ballast <p>
 O_npzd_nitrogen
 O_npzd_nitrogen_15
 O_npzd_iron

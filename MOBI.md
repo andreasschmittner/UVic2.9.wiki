@@ -1,4 +1,4 @@
-MOBI code is contained in two files **npzd_src.F** and *npzd.h**. 
+MOBI code is contained in two files **npzd_src.F** and **npzd.h**. 
 
 **npzd.h** contains indices and parameters shared by different routines.
 

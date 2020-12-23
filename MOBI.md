@@ -95,7 +95,7 @@ bioout = bioX - bioin(imobiX)
 The routine loops receives input variables such as `bioin` and `impo` from **mobi_driver**. After some preparatory calculations it loops over `nbio` biological time steps. During each time step source-minus-sink fluxes (`SMSX`) are calculated for each biological variable and applied to update the concentrations. Export fluxes are accumulated to be passed on to the next level in **mobi_driver**.
 
 ### Coupling with UVic
-- **tracer
+- **tracer**
 ```
 :
 tnpzd() = ...
@@ -106,3 +106,17 @@ t() = t() + twodt*(transport + source())
 :
 ```
 The UVic model subroutine **tracer** calculates light, `tnpzd` and other input variables and passes those to **mobi_driver**, which returns the source-minus-sink terms `src`.
+
+- **set_mom**
+```
+:
+call setmobi
+:
+```
+- **gosbc**
+```
+:
+sbc(i,j,iXflx) = sbc(i,j,iXflx) + gaost(iX)*tmp
+:
+```
+

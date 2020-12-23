@@ -86,9 +86,11 @@ Tracer concentrations are stored in the `tnpzd(k,imobiX)` array, whereas source 
 bioX = bioin(imobiX)
 do n=1,nbio
    :
-   bioX = bioX + dtbio*(...)      ! update tracer concentrations
+   bioX = bioX + dtbio*(SMSX)      ! update tracer concentrations
    :
    expoout = expoout + expo
 enddo
 bioout = bioX - bioin(imobiX)
 ```
+The routine loops over nbio biological time steps. During each time step source-minus-sink fluxes (SMSX) are calculated for each biological variables and applied to update the concentrations. Export fluxes are accumulated to be passed on to the next level in mobi_driver.
+

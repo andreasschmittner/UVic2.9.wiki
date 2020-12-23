@@ -54,17 +54,17 @@ The call to setmobi initializes the tracer name indices (`imobiX`) used to ident
 - **mobi_driver** (in UVic called by **tracer.F**)
 ```
 :
-do k=1,kmx
+do k=1,kmx ! this is the main loop over the vertical gridboxes
    :
-   impo = expo*dztr(k)
-   call mobi_src(tnpzd, impo, ..., snpzd, expo)
-   snpzd = snpzd*rdtts
-   expo = expo*rnbio
-   bdeni = ...
-   expo = expo - sgb_in(k)*expo
-   src(k,isX) = snpzd(imobiX)
-   prca = ... 
-   expo = expo*dzt(k)
+   impo = expo*dztr(k)           ! import of organic matter into box k is the export from box k-1
+   call mobi_src(tnpzd, impo, ..., snpzd, expo) ! calculation of source terms for each box
+   snpzd = snpzd*rdtts           ! rdtts = 1/dtts divide by tracer timestep to get the tendencies
+   expo = expo*rnbio             ! rnbio = 1/nbio divide by number of bio timesteps to get average
+   bdeni = ...                   ! calculate denitrification
+   expo = expo - sgb_in(k)*expo  ! loss to subgrid sediments
+   src(k,isX) = snpzd(imobiX)    ! pass source terms to UVic
+   prca = ...                    ! calcite production
+   expo = expo*dzt(k)            ! multiply with level thickness for next layer import
    :
 enddo
 do k=1,kmx

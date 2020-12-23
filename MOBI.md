@@ -126,6 +126,7 @@ Calculation of surface fluxes.
 call co2calc_SWS 
 sbc(i,j,idicflx) = ...
 co2ccn = co2ccn + ...
+sbc(i,j,io2flx) = piston_o2*(o2sat - sbc(i,j,isso2))
 :
 ```
-Calculation of surface carbon fluxes and atmospheric CO2.
+Calculation of air-sea carbon and oxygen fluxes and atmospheric CO2.

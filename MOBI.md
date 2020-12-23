@@ -105,4 +105,4 @@ source() = src()
 t() = t() + twodt*(transport + source())
 :
 ```
-The UVic model subroutine **tracer** calculates light, tnpzd and other input variables and passes those to **mobi_driver**, which returns the source-minus-sink terms `src`.
+The UVic model subroutine **tracer** calculates light, `tnpzd` and other input variables and passes those to **mobi_driver**, which returns the source-minus-sink terms `src`.

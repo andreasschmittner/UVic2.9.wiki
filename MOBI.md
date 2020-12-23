@@ -125,6 +125,7 @@ Calculation of surface fluxes including virtual fluxes.
 - **gasbc** (get atmospheric surface boundary conditions)
 ```
 :
+call data (is, ie, js, je)       ! get atmospheric boundary conditions 
 call co2calc_SWS 
 sbc(i,j,idicflx) = ...
 co2ccn = co2ccn + ...
@@ -133,6 +134,12 @@ sbc(i,j,io2flx) = piston_o2*(o2sat - sbc(i,j,isso2))
 ```
 Calculation of air-sea carbon and oxygen fluxes and atmospheric CO<sub>2</sub>.
 
+- **data** (set size parameters for tracer arrays)
+```
+:
+call get_tdsbc (...)    ! interpolates monthly atmospheric data (e.g. iron fluxes) to current time 
+:
+```
 - **size.h** (set size parameters for tracer arrays)
 ```
 :
@@ -151,6 +158,7 @@ isX = ...
 ```
 :
 call set_mom
+call setdata            ! read boundary conditions from files in /data
 do n=1,numseg
   call gasbc (1, imt, 1, jmt)
   :

@@ -27,9 +27,15 @@ O_carbon
 In the above example from the **mk.in** file the options starting with a pound sign (#) are commented out and thus deactivated.
 
 ### Basic Files and Code Structure
-MOBI code is contained in two files **npzd_src.F** and **npzd.h**. 
+MOBI code is contained in two files: **npzd_src.F** and **npzd.h**. 
 
-**npzd.h** contains indices and parameters shared by different routines.
+**npzd.h** contains indices and parameters shared by different routines. An important parameter is the number of prognostic tracers *ntnpzd*.
+```
+      parameter (ntnpzd = 4 ! po4, phyt, zoop, detr
+#if defined O_carbon
+     &                  + 1 ! dic
+```
+The code snippet above shows that the basic model (with only `O_npzd` switched on) includes 4 prognostic tracers. Switching on `O_carbon` adds DIC (Dissolved Inorganic Carbon) as one additional tracer.
 
 It is structured as a vertical column model with three subroutines. <p>
 1. **mobi_init** initializes parameters and indices

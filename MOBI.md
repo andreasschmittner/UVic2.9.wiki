@@ -105,9 +105,9 @@ source() = src()
 t() = t() + twodt*(transport + source())
 :
 ```
-The UVic model subroutine **tracer** calculates light, `tnpzd` and other input variables and passes those to **mobi_driver**, which returns the source-minus-sink terms `src`.
+The UVic model subroutine **tracer** calculates light, `tnpzd` and other input variables and passes those to **mobi_driver**, which returns the source-minus-sink terms `src`. Those are then used together with the transport terms to update all tracers.
 
-- **set_mom**
+- **set_mom** (initialize ocean model)
 ```
 :
 call setmobi
@@ -119,7 +119,8 @@ call setmobi
 sbc(i,j,iXflx) = sbc(i,j,iXflx) + gaost(iX)*tmp
 :
 ```
-Calculation of surface fluxes.
+Calculation of surface fluxes including virtual fluxes.
+
 - **gasbc** (get atmospheric surface boundary conditions)
 ```
 :
@@ -130,6 +131,7 @@ sbc(i,j,io2flx) = piston_o2*(o2sat - sbc(i,j,isso2))
 :
 ```
 Calculation of air-sea carbon and oxygen fluxes and atmospheric CO<sub>2</sub>.
+
 - **size.h** (set size parameters for tracer arrays)
 ```
 :
@@ -159,9 +161,12 @@ do n=1,numseg
 enddo
 :
 ```
+Main time stepping loop calls `gasbc`, `gosbc` and `mom`.
+
 - **mom** (main ocean model)
 ```
 :
 call tracer (joff, jstrac, jetrac, is, ie)
 :
 ```
+Calls tracer.

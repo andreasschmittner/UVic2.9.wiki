@@ -55,7 +55,7 @@ The call to setmobi initializes the tracer name indices (`imobiX`) used to ident
 ```
 :
 do k=1,kmx
-:
+   :
    impo = expo*dztr(k)
    call mobi_src(tnpzd, impo, ..., snpzd, expo)
    snpzd = snpzd*rdtts
@@ -63,8 +63,20 @@ do k=1,kmx
    bdeni = ...
    expo = expo - sgb_in(k)*expo
    src(k,isX) = snpzd(imobiX)
+   prca = ... 
    expo = expo*dzt(k)
-:
+   :
+enddo
+do k=1,kmx
+   :
+   wcdeni = ...
+   :
+enddo
+do k=1,kmx
+   :
+   calcite and opal
+   :
+enddo
 ```  
 
 Tracer concentrations are stored in the `tnpzd(k,imobiX)` array

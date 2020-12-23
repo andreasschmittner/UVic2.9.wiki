@@ -49,8 +49,17 @@ call setimobi('imobiX',imobiX,imobi)
 :
 ```  
 
-The call to setmobi initializes the tracer name indices (imobiX) used to identify the tracers. E.g. `call setimobi('imobidin15',imobidin15,imobi)` sets the index for nitrogen-15 in dissolved inorganic nitrogen. Each call to setimobi increments imobi by one for use in the next call. 
+The call to setmobi initializes the tracer name indices (`imobiX`) used to identify the tracers. E.g. `call setimobi('imobidin15',imobidin15,imobi)` sets the index for nitrogen-15 in dissolved inorganic nitrogen. Each call to `setimobi` increments `imobi` by one for use in the next call. 
 
+- **mobi_driver** (in UVic called by **tracer.F**)
+```
+:
+do k=1,kmx
+:
+   impo=expo*dztr(k)
+   call mobi_src(tnpzd, impo, ..., snpzd, expo)
+   snpzd = snpzd*rdtts
+```  
 
 Tracer concentrations are stored in the `tnpzd(k,imobiX)` array
 

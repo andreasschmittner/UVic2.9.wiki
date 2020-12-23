@@ -46,7 +46,7 @@ MOBI is structured as a vertical column model with three subroutines.
 :  
 ```
 call setimobi('imobiX',imobiX,imobi)
-```
+```  
 :  
 The call to setmobi initializes the tracer name indices (imobiX) used to identify the tracers. E.g. `call setimobi('imobidin15',imobidin15,imobi)` sets the index for nitrogen-15 in dissolved inorganic nitrogen. Each call to setimobi increments imobi by one for use in the next call. 
 

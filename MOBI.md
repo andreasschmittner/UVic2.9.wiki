@@ -78,5 +78,16 @@ do k=1,kmx
    :
 enddo
 ```
-Tracer concentrations are stored in the `tnpzd(k,imobiX)` array, whereas source and sink terms are stored in the `snpzd(imobiX)` array. Tracer concentrations in UVic (`t(i,k,j,iX,tau)`) use the `iX` index to identify tracers. Thus exchange between MOBI and UVic can use statements such as this `tnpzd(:,imobipo4) = t(i,:,j,ipo4,taum1)` for phosphate. Source terms in UVic (`src(k,isX)`) use `isX` and can be exchanged like `src(k,ipo4) = snpzd(imobipo4)`.
+Tracer concentrations are stored in the `tnpzd(k,imobiX)` array, whereas source and sink terms are stored in the `snpzd(imobiX)` array. Tracer concentrations in UVic (`t(i,k,j,iX,tau)`) use the `iX` index to identify tracers. Thus exchange between MOBI and UVic can use statements such as this `tnpzd(:,imobipo4) = t(i,:,j,ipo4,taum1)` for phosphate. Source terms in UVic (`src(k,isX)`) use `isX` and can be exchanged like `src(k,ispo4) = snpzd(imobipo4)`.
+
+- **mobi_src(bioin,impo, ..., bioout, expoout)*
+:
+bioX = bioin(imobiX)
+do n=1,nbio
+   :
+   bioX = bioX + dtbio*(...)      ! update tracer concentrations
+   :
+   expoout = expoout + expo
+enddo
+bioout = bioX - bioin(imobiX)
 

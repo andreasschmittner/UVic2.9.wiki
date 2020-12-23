@@ -129,4 +129,4 @@ co2ccn = co2ccn + ...
 sbc(i,j,io2flx) = piston_o2*(o2sat - sbc(i,j,isso2))
 :
 ```
-Calculation of air-sea carbon and oxygen fluxes and atmospheric CO$_2$.
+Calculation of air-sea carbon and oxygen fluxes and atmospheric CO<sub>2</sub>.

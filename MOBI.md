@@ -37,7 +37,7 @@ MOBI code is contained in two files: **npzd_src.F** and **npzd.h**.
 ```
 The code snippet above shows that the basic model (with only `O_npzd` switched on) includes 4 prognostic tracers. Switching on `O_carbon` adds DIC (Dissolved Inorganic Carbon) as one additional tracer.
 
-It is structured as a vertical column model with three subroutines. <p>
+MOBI is structured as a vertical column model with three subroutines.
 1. **mobi_init** initializes parameters and indices
 2. **mobi_driver** calculates sources and sink terms for the whole water column
 3. **mobi_src** calculates sources and sink terms for one vertical grid box

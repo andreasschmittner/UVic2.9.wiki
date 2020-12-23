@@ -35,19 +35,24 @@ MOBI code is contained in two files: **npzd_src.F** and **npzd.h**.
 #if defined O_carbon
      &                  + 1 ! dic
 ```
-The code snippet above shows that the basic model (with only `O_npzd` switched on) includes 4 prognostic tracers. Switching on `O_carbon` adds DIC (Dissolved Inorganic Carbon) as one additional tracer.
+The code snippet above shows that the basic model version (with only `O_npzd` switched on) includes 4 prognostic tracers. Switching on `O_carbon` adds DIC (Dissolved Inorganic Carbon) as one additional tracer.
 
 MOBI is structured as a vertical column model with three subroutines.
 1. **mobi_init** initializes parameters and indices
 2. **mobi_driver** prepares and calls mobi_src for the whole water column
 3. **mobi_src** calculates sources and sink terms for one vertical grid box
 
-- **mobi_init** (in UVic called by **set_mom.F**)
-)
-:
+- **mobi_init** (in UVic called by **set_mom.F**)  
+:  
 ```
-call setmobi('imobiX',imobiX,imobi)
+call setimobi('imobiX',imobiX,imobi)
 ```
+:  
+The call to setmobi initializes the tracer name indices (imobiX) used to identify the tracers. E.g. `call setimobi('imobidin15',imobidin15,imobi)` sets the index for nitrogen-15 in dissolved inorganic nitrogen. Each call to setimobi increments imobi by one for use in the next call. 
+
+
+Tracer concentrations are stored in the `tnpzd(k,imobiX)` array
+
 
  and **mobi_driver** is called by **tracer.F**.
 

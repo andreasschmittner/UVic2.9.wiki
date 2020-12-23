@@ -130,3 +130,38 @@ sbc(i,j,io2flx) = piston_o2*(o2sat - sbc(i,j,isso2))
 :
 ```
 Calculation of air-sea carbon and oxygen fluxes and atmospheric CO<sub>2</sub>.
+- **size.h** (set size parameters for tracer arrays)
+```
+:
+nt = ...
+nsrc = ...
+:
+```
+- **mw.h** (indices for tracer arrays)
+```
+:
+iX = ...
+isX = ...
+:
+```
+- **UVic_ESCM** (main program)
+```
+:
+call set_mom
+do n=1,numseg
+  call gasbc (1, imt, 1, jmt)
+  :
+  call gosbc (1, imt, 1, jmt)
+  do loop=1,ntspos
+    call mom
+    :
+  enddo
+enddo
+:
+```
+- **mom** (main ocean model)
+```
+:
+call tracer (joff, jstrac, jetrac, is, ie)
+:
+```

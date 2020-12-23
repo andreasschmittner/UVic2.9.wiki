@@ -1,3 +1,3 @@
-## Welcome to the UVic2.9 wiki! <p>
-How to use UVic <p>
-MOBI documentation <p>
+## Welcome to the UVic2.9 wiki!  
+* How to use UVic
+* [MOBI Documentation](https://github.com/andreasschmittner/UVic2.9/wiki/MOBI)

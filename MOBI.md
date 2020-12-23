@@ -113,10 +113,19 @@ The UVic model subroutine **tracer** calculates light, `tnpzd` and other input v
 call setmobi
 :
 ```
-- **gosbc**
+- **gosbc** (get ocean surface boundary conditions)
 ```
 :
 sbc(i,j,iXflx) = sbc(i,j,iXflx) + gaost(iX)*tmp
 :
 ```
-
+Calculation of surface fluxes.
+- **gasbc** (get atmospheric surface boundary conditions)
+```
+:
+call co2calc_SWS 
+sbc(i,j,idicflx) = ...
+co2ccn = co2ccn + ...
+:
+```
+Calculation of surface carbon fluxes and atmospheric CO2.

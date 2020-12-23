@@ -60,7 +60,7 @@ do k=1,kmx ! this is the main loop over the vertical gridboxes
    call mobi_src(tnpzd, impo, ..., snpzd, expo) ! calculation of source terms for each box
    snpzd = snpzd*rdtts           ! rdtts = 1/dtts divide by tracer timestep to get the tendencies
    expo = expo*rnbio             ! rnbio = 1/nbio divide by number of bio timesteps to get average
-   bdeni = ...                   ! calculate denitrification
+   bdeni = ...                   ! calculate benthic denitrification
    expo = expo - sgb_in(k)*expo  ! loss to subgrid sediments
    src(k,isX) = snpzd(imobiX)    ! pass source terms to UVic
    prca = ...                    ! calcite production
@@ -69,12 +69,12 @@ do k=1,kmx ! this is the main loop over the vertical gridboxes
 enddo
 do k=1,kmx
    :
-   wcdeni = ...
+   wcdeni = ...                  ! water-column denitrification
    :
 enddo
 do k=1,kmx
    :
-   calcite and opal calculations
+   ...                           ! calcite and opal calculations
    :
 enddo
 ```

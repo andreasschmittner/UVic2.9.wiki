@@ -167,7 +167,16 @@ Main time stepping loop calls `gasbc`, `gosbc` and `mom`.
 - **mom** (main ocean model)
 ```
 :
+call setvbc (joff, js, je, is, ie)
 call tracer (joff, jstrac, jetrac, is, ie)
 :
 ```
-Calls tracer.
+Calls setvbc and tracer.
+
+- **setvbc** (set vertical boundary conditions)
+```
+:
+stf(i,j,iX) = ...      ! surface tracer flux
+btf(i,j,iX) = ...      ! bottom tracer flux
+:
+```

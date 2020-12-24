@@ -1,3 +1,5 @@
+The Model of Ocean Biogeochemistry and Isotopes is a unique tool for climate and ocean research.
+
 MOBI can be run in many different configurations as illustrated [here](http://people.oregonstate.edu/~schmita2/Models/MOBI/MOBI2.0.pdf). The most basic version is a simple NPZD model with one nutrient, one phytoplankton, one zooplankton and one detritus type. This version has 4 prognostic tracers and is fast, whereas the most complex and computationally expensive version has 30 prognostic tracers including three phytoplankton types, three nutrients (nitrate, phosphate and iron), dissolved organic matter, and isotopes of nitrogen and carbon. Many different intermediate configurations have also been tested as shown in bold font in MOBI's tree of possibilities. 
 ![MOBI Tree](https://andreasschmittner.github.io/MOBI_tree.001.png)
 

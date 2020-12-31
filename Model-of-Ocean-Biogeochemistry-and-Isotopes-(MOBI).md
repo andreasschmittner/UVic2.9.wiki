@@ -99,7 +99,7 @@ do n=1,nbio
 enddo
 bioout = bioX - bioin(imobiX)
 ```
-The routine loops receives input variables such as `bioin` and `impo` from **mobi_driver**. After some preparatory calculations it loops over `nbio` biological time steps. During each time step source-minus-sink fluxes (`SMSX`) are calculated for each biological variable and applied to update the concentrations. Export fluxes are accumulated to be passed on to the next level in **mobi_driver**.
+The routine receives input variables such as `bioin` and `impo` from **mobi_driver**. After some preparatory calculations it loops over `nbio` biological time steps. During each time step source-minus-sink fluxes (`SMSX`) are calculated for each biological variable and applied to update the concentrations. Export fluxes are accumulated to be passed on to the next level in **mobi_driver**.
 
 ### Coupling with UVic
 Several UVic files and routines are associated with MOBI-UVic coupling.

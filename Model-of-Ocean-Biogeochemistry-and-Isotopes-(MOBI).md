@@ -195,3 +195,8 @@ stf(i,j,iX) = ...      ! surface tracer flux
 btf(i,j,iX) = ...      ! bottom tracer flux
 :
 ```
+
+### IO with UVic
+Most input and output (IO) in UVic is through netcdf files. Input files are in the /data subdirectory whereas output files (tsi and tavg) are written to the main directory. Timeseries indices such as global average temperature and circulation indices are written to the tsi file, which is small and thus can be written frequently (e.g. every 10 days). Time averages of the full 3-D fields (tavg file) are large and are typically written less frequently to save space.
+
+Some tracers require external input files. E.g. iron requires the surface iron fluxes associated with dust input (O_feflux.nc) and bottom fluxes associated with hydrothermal activities (O_fe_hydr.nc). 

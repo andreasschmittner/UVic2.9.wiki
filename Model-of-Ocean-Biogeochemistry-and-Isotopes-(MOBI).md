@@ -165,12 +165,12 @@ isX = ...
 ```
 :
 call set_mom
-call setdata            ! read boundary conditions from files in /data
-do n=1,numseg
-  call gasbc (1, imt, 1, jmt)
+call setdata                       ! read boundary conditions from files in /data
+do n=1,numseg                      ! main time loop over numseg segments
+  call gasbc (1, imt, 1, jmt)      ! get atmospheric boundary conditions
   :
-  call gosbc (1, imt, 1, jmt)
-  do loop=1,ntspos
+  call gosbc (1, imt, 1, jmt)      ! get ocean boundary conditions
+  do loop=1,ntspos                 ! run ocean model ntspos times per segment
     call mom
     :
   enddo
@@ -200,7 +200,7 @@ btf(i,j,iX) = ...      ! bottom tracer flux
 Most input and output (IO) in UVic is through netcdf files. Input files are in the /data subdirectory whereas output files (tsi and tavg) are written to the main directory. Timeseries indices such as global average temperature and circulation indices are written to the tsi file, which is small and thus can be written frequently (e.g. every 10 days). Time averages of the full 3-D fields (tavg file) are large and are typically written less frequently to save space.
 
 ## Input
-Some tracers require external input files. E.g. iron requires the surface iron fluxes associated with dust input (O_feflux.nc) and bottom fluxes associated with hydrothermal activities (O_fe_hydr.nc). Since hydrothermal fluxes don't depend on time they can be read in just once at the start of the run in **mobi_init**. Aeolian iron fluxes depend on the month of the year and thus are read in **data** using **get_tdsbc**, which interpolates in time and allows for unit conversion by using a scalar to multiply the input data and and offset to add to the input data.
+Some tracers require external input files. E.g. iron requires maps of surface iron fluxes associated with dust input (O_feflux.nc) and bottom fluxes associated with hydrothermal activities (O_fe_hydr.nc). Since hydrothermal fluxes don't depend on time they can be read in just once at the start of the run in **mobi_init**. Aeolian iron fluxes, on the other hand, depend on the month of year and thus are read in **data** using **get_tdsbc(..., s, o)**, which interpolates in time and allows for unit conversion by using a scalar (s) to multiply the input data and and offset to add to the input data (in this case there is no unit conversion since s=1 and o=0).
 
 ## Output
 

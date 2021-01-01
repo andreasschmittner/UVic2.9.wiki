@@ -33,7 +33,7 @@ O_carbon
 ```
 In the above example from the **mk.in** file the options starting with a pound sign (#) are commented out and thus deactivated.
 
-### Basic Files and Code Structure
+# Basic Files and Code Structure
 MOBI code is contained in two files: **npzd_src.F** and **npzd.h**. 
 
 **npzd.h** contains indices and parameters shared by different routines. An important parameter is the number of prognostic tracers *ntnpzd*.
@@ -101,7 +101,7 @@ bioout = bioX - bioin(imobiX)
 ```
 The routine receives input variables such as `bioin` and `impo` from **mobi_driver**. After some preparatory calculations it loops over `nbio` biological time steps. During each time step source-minus-sink fluxes (`SMSX`) are calculated for each biological variable and applied to update the concentrations. Export fluxes are accumulated to be passed on to the next level in **mobi_driver**.
 
-### Coupling with UVic
+# Coupling with UVic
 Several UVic files and routines are associated with MOBI-UVic coupling.
 - **tracer**
 ```
@@ -196,10 +196,12 @@ btf(i,j,iX) = ...      ! bottom tracer flux
 :
 ```
 
-### IO with UVic
+# IO with UVic
 Most input and output (IO) in UVic is through netcdf files. Input files are in the /data subdirectory whereas output files (tsi and tavg) are written to the main directory. Timeseries indices such as global average temperature and circulation indices are written to the tsi file, which is small and thus can be written frequently (e.g. every 10 days). Time averages of the full 3-D fields (tavg file) are large and are typically written less frequently to save space.
 
+## Input
 Some tracers require external input files. E.g. iron requires the surface iron fluxes associated with dust input (O_feflux.nc) and bottom fluxes associated with hydrothermal activities (O_fe_hydr.nc). Since hydrothermal fluxes don't depend on time they can be read in just once at the start of the run in **mobi_init**. Aeolian iron fluxes depend on the month of the year and thus are read in **data** using **get_tdsbc**, which interpolates in time and allows for unit conversion by using a scalar to multiply the input data and and offset to add to the input data.
 
+## Output
 
 

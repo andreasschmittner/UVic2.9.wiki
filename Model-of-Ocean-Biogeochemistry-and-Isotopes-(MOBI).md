@@ -50,15 +50,16 @@ MOBI is structured as a vertical column model with three subroutines.
 3. **mobi_src** calculates sources and sink terms for one vertical grid box
 
 ## mobi_init
-In UVic mobi_init is called by **set_mom.F**
+In UVic mobi_init is called by `set_mom`.
 ```
 :
 call setimobi('imobiX',imobiX,imobi)
 :
-```  
-The call to setmobi initializes the tracer name indices (`imobiX`) used to identify the tracers. E.g. `call setimobi('imobidin15',imobidin15,imobi)` sets the index for nitrogen-15 in dissolved inorganic nitrogen. Each call to `setimobi` increments `imobi` by one for use in the next call. 
+```
+The call to `setmobi` initializes the tracer name indices (`imobiX`) used to identify the tracers. E.g. `call setimobi('imobidin15',imobidin15,imobi)` sets the index for nitrogen-15 in dissolved inorganic nitrogen. Each call to `setimobi` increments `imobi` by one for use in the next call. 
 
-- **mobi_driver(..., tnpzd, ..., src)** (in UVic called by **tracer.F**)
+## mobi_driver(..., tnpzd, ..., src)
+In UVic called by `tracer`.
 ```
 :
 do k=1,kmx ! this is the main loop over the vertical gridboxes
@@ -87,7 +88,8 @@ enddo
 ```
 Tracer concentrations are stored in the `tnpzd(k,imobiX)` array, whereas source and sink terms are stored in the `snpzd(imobiX)` array. Tracer concentrations in UVic (`t(i,k,j,iX,tau)`) use the `iX` index to identify tracers. Thus exchange between MOBI and UVic can use statements such as this `tnpzd(:,imobipo4) = t(i,:,j,ipo4,taum1)` for phosphate. Source terms in UVic (`src(k,isX)`) use `isX` and can be exchanged like `src(k,ispo4) = snpzd(imobipo4)`.
 
-- **mobi_src(bioin,impo, ..., bioout, expoout)**
+## mobi_src(bioin,impo, ..., bioout, expoout)
+Called by `mobi_driver`.
 ```
 :
 bioX = bioin(imobiX)
@@ -99,11 +101,11 @@ do n=1,nbio
 enddo
 bioout = bioX - bioin(imobiX)
 ```
-The routine receives input variables such as `bioin` and `impo` from **mobi_driver**. After some preparatory calculations it loops over `nbio` biological time steps. During each time step source-minus-sink fluxes (`SMSX`) are calculated for each biological variable and applied to update the concentrations. Export fluxes are accumulated to be passed on to the next level in **mobi_driver**.
+The routine receives input variables such as `bioin` and `impo` from `mobi_driver`. After some preparatory calculations it loops over `nbio` biological time steps. During each time step source-minus-sink fluxes (`SMSX`) are calculated for each biological variable and applied to update the concentrations. Export fluxes are accumulated to be passed on to the next level in `mobi_driver`.
 
 # Coupling with UVic
 Several UVic files and routines are associated with MOBI-UVic coupling.
-- **tracer**
+## tracer
 ```
 :
 tnpzd() = ...
@@ -115,13 +117,15 @@ t() = t() + twodt*(transport + source())
 ```
 The UVic model subroutine **tracer** calculates light, `tnpzd` and other input variables and passes those to **mobi_driver**, which returns the source-minus-sink terms `src`. Those are then used together with the transport terms to update all tracers.
 
-- **set_mom** (initialize ocean model)
+## set_mom
+Initialize ocean model.
 ```
 :
 call setmobi
 :
 ```
-- **gosbc** (get ocean surface boundary conditions)
+## gosbc
+Get ocean surface boundary conditions.
 ```
 :
 sbc(i,j,iXflx) = sbc(i,j,iXflx) + gaost(iX)*tmp
@@ -129,7 +133,8 @@ sbc(i,j,iXflx) = sbc(i,j,iXflx) + gaost(iX)*tmp
 ```
 Calculation of surface fluxes including virtual fluxes.
 
-- **gasbc** (get atmospheric surface boundary conditions)
+## gasbc
+Get atmospheric surface boundary conditions.
 ```
 :
 call data (is, ie, js, je)       ! get atmospheric boundary conditions 
@@ -141,13 +146,14 @@ sbc(i,j,io2flx) = piston_o2*(o2sat - sbc(i,j,isso2))
 ```
 Calculation of air-sea carbon and oxygen fluxes and atmospheric CO<sub>2</sub>.
 
-- **data** (set size parameters for tracer arrays)
+# data
+Set size parameters for tracer arrays.
 ```
 :
 call get_tdsbc (...)    ! interpolates monthly atmospheric data (e.g. iron fluxes) to current time 
 :
 ```
-- **size.h** (set size parameters for tracer arrays)
+# size.h** (set size parameters for tracer arrays)
 ```
 :
 nt = ...

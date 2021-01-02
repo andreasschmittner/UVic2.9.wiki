@@ -162,11 +162,14 @@ nsrc = ...
 :
 ```
 ### mw.h
-Indices for tracer arrays.
+Common blocks include indices for tracer arrays.
 ```
 :
-iX = ...
-isX = ...
+      integer iphyt, izoop, idetr, io2, ino3, idiaz, idop, idon
+      common /mw_i/ ipo4, iphyt, izoop, idetr, io2, ino3, idiaz
+:
+      integer istemp, issalt, isdic, isc14, isalk, ispo4, isphyt          ! surface
+      common /mw_i/ istemp, issalt, isdic, isc14,isalk, ispo4, isphyt
 :
 ```
 ### UVic_ESCM

@@ -6,6 +6,8 @@ MOBI
 * [[mobi_src|Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#mobi_srcbioinimpo--bioout-expoout]]
 
 [Coupling with UVic](https://github.com/andreasschmittner/UVic2.9/wiki/Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#coupling-with-uvic)  
-* [[mobi_init|Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#mobi_init]]
+* [[tracer|Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#tracer]]
+* [[setmom|Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#setmom]]
+* [[gosbc|Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#gosbc]]
 
 [IO with UVic](https://github.com/andreasschmittner/UVic2.9/wiki/Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#IO-with-uvic)

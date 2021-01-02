@@ -11,6 +11,6 @@ MOBI
 * [[gosbc|Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#gosbc]]
 * [[gasbc|Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#gasbc]]
 * [[data|Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#data]]
-* [[size.h|Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#size.h]]
+* [[size.h|Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#sizeh]]
 
 [IO with UVic](https://github.com/andreasschmittner/UVic2.9/wiki/Model-of-Ocean-Biogeochemistry-and-Isotopes-(MOBI)#IO-with-uvic)

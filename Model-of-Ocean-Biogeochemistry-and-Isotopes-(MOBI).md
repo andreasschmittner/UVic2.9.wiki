@@ -203,5 +203,5 @@ Most input and output (IO) in UVic is through netcdf files. Input files are in t
 Some tracers require external input files. E.g. iron requires maps of surface iron fluxes associated with dust input (O_feflux.nc) and bottom fluxes associated with hydrothermal activities (O_fe_hydr.nc). Since hydrothermal fluxes don't depend on time they can be read in just once at the start of the run in **mobi_init**. Aeolian iron fluxes, on the other hand, depend on the month of year and thus are read in **data** using **get_tdsbc(..., s, o)**, which interpolates in time and allows for unit conversion by using a scalar (s) to multiply the input data and and offset to add to the input data (in this case there is no unit conversion since s=1 and o=0).
 
 ## Output
-
+Netcdf output is done in two files: **mom_tsi.F** and **mom_tavg.F**. Both use netcdf routines such as `defvar` and `putvara` from **uvic_netcdf.F**.  
 

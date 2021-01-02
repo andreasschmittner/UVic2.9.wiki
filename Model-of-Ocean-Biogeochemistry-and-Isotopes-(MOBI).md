@@ -49,7 +49,7 @@ MOBI is structured as a vertical column model with three subroutines.
 2. **mobi_driver** prepares and calls mobi_src for the whole water column
 3. **mobi_src** calculates sources and sink terms for one vertical grid box
 
-- **mobi_init** (in UVic called by **set_mom.F**)    
+## mobi_init (in UVic called by **set_mom.F**)    
 ```
 :
 call setimobi('imobiX',imobiX,imobi)

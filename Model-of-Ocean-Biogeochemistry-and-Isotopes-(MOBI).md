@@ -44,10 +44,10 @@ MOBI code is contained in two files: **npzd_src.F** and **npzd.h**.
 ```
 The code snippet above shows that the basic model version (with only `O_npzd` switched on) includes 4 prognostic tracers. Switching on `O_carbon` adds DIC (Dissolved Inorganic Carbon) as one additional tracer.
 
-MOBI is structured as a vertical column model with three subroutines.
-1. **mobi_init** initializes parameters and indices
-2. **mobi_driver** prepares and calls mobi_src for the whole water column
-3. **mobi_src** calculates sources and sink terms for one vertical grid box
+MOBI is structured as a vertical column model with three subroutines in **npzd_src.F**.
+1. `mobi_init` initializes parameters and indices
+2. `mobi_driver` prepares and calls mobi_src for the whole water column
+3. `mobi_src` calculates sources and sink terms for one vertical grid box
 
 ## mobi_init
 In UVic mobi_init is called by `set_mom`.

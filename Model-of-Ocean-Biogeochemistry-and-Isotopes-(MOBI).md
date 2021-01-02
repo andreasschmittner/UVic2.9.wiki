@@ -49,7 +49,7 @@ MOBI is structured as a vertical column model with three subroutines in **npzd_s
 2. `mobi_driver` prepares and calls mobi_src for the whole water column
 3. `mobi_src` calculates sources and sink terms for one vertical grid box
 
-## mobi_init
+### mobi_init
 In UVic mobi_init is called by `set_mom`.
 ```
 :
@@ -88,7 +88,7 @@ enddo
 ```
 Tracer concentrations are stored in the `tnpzd(k,imobiX)` array, whereas source and sink terms are stored in the `snpzd(imobiX)` array. Tracer concentrations in UVic (`t(i,k,j,iX,tau)`) use the `iX` index to identify tracers. Thus exchange between MOBI and UVic can use statements such as this `tnpzd(:,imobipo4) = t(i,:,j,ipo4,taum1)` for phosphate. Source terms in UVic (`src(k,isX)`) use `isX` and can be exchanged like `src(k,ispo4) = snpzd(imobipo4)`.
 
-## mobi_src(bioin,impo, ..., bioout, expoout)
+### mobi_src(bioin,impo, ..., bioout, expoout)
 Called by `mobi_driver`.
 ```
 :
@@ -105,7 +105,7 @@ The routine receives input variables such as `bioin` and `impo` from `mobi_drive
 
 # Coupling with UVic
 Several UVic files and routines are associated with MOBI-UVic coupling.
-## tracer
+### tracer
 ```
 :
 tnpzd() = ...
@@ -117,14 +117,14 @@ t() = t() + twodt*(transport + source())
 ```
 The UVic model subroutine **tracer** calculates light, `tnpzd` and other input variables and passes those to **mobi_driver**, which returns the source-minus-sink terms `src`. Those are then used together with the transport terms to update all tracers.
 
-## set_mom
+### set_mom
 Initialize ocean model.
 ```
 :
 call setmobi
 :
 ```
-## gosbc
+### gosbc
 Get ocean surface boundary conditions.
 ```
 :
@@ -133,7 +133,7 @@ sbc(i,j,iXflx) = sbc(i,j,iXflx) + gaost(iX)*tmp
 ```
 Calculation of surface fluxes including virtual fluxes.
 
-## gasbc
+### gasbc
 Get atmospheric surface boundary conditions.
 ```
 :
@@ -146,14 +146,14 @@ sbc(i,j,io2flx) = piston_o2*(o2sat - sbc(i,j,isso2))
 ```
 Calculation of air-sea carbon and oxygen fluxes and atmospheric CO<sub>2</sub>.
 
-## data
+### data
 Set size parameters for tracer arrays.
 ```
 :
 call get_tdsbc (...)    ! interpolates monthly atmospheric data (e.g. iron fluxes) to current time 
 :
 ```
-## size.h
+### size.h
 Size parameters for tracer arrays.
 ```
 :
@@ -161,7 +161,7 @@ nt = ...
 nsrc = ...
 :
 ```
-## mw.h
+### mw.h
 Indices for tracer arrays.
 ```
 :
@@ -169,7 +169,7 @@ iX = ...
 isX = ...
 :
 ```
-## UVic_ESCM
+### UVic_ESCM
 Main program.
 ```
 :
@@ -188,7 +188,7 @@ enddo
 ```
 Main time stepping loop calls `gasbc`, `gosbc` and `mom`.
 
-## mom
+### mom
 Main ocean model.
 ```
 :
@@ -198,7 +198,7 @@ call tracer (joff, jstrac, jetrac, is, ie)
 ```
 Calls setvbc and tracer.
 
-## setvbc
+### setvbc
 Set vertical boundary conditions.
 ```
 :
@@ -214,5 +214,23 @@ Most input and output (IO) in UVic is through netcdf files. Input files are in t
 Some tracers require external input files. E.g. iron requires maps of surface iron fluxes associated with dust input (O_feflux.nc) and bottom fluxes associated with hydrothermal activities (O_fe_hydr.nc). Since hydrothermal fluxes don't depend on time they can be read in just once at the start of the run in **mobi_init**. Aeolian iron fluxes, on the other hand, depend on the month of year and thus are read in **data** using **get_tdsbc(..., s, o)**, which interpolates in time and allows for unit conversion by using a scalar (s) to multiply the input data and and offset to add to the input data (in this case there is no unit conversion since s=1 and o=0).
 
 ## Output
-Netcdf output is done in two files: **mom_tsi.F** and **mom_tavg.F**. Both use netcdf routines such as `defvar` and `putvara` from **uvic_netcdf.F**.  
+Netcdf output is done in two files: **mom_tsi.F** and **mom_tavg.F**. Both use netcdf routines such as `defvar` and `putvara` from **uvic_netcdf.F**. `defvar` is used to define variable names, units, axes and such, whereas `putvara` writes the variables to the netcdf file.
+
+### mom_tavg_def
+```
+          :
+          call defvar ('O_dic', iou, 4, it, -c1, c100, ' ', 'F'
+     &,     'dissolved inorganic carbon', ' ', 'mol m-3')
+          :
+```
+
+### mom_tavg_out
+```
+        :
+        tmpijk(ils:ile,jls:jle,kls:kle) = t(ils:ile,jls:jle,kls:kle,n)
+          :
+          call putvaramsk('O_dic', iou, ln, ib, ic, tmpijk, tmpijkm
+     &,     c1, c0)
+        :
+```
 

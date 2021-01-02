@@ -58,7 +58,7 @@ call setimobi('imobiX',imobiX,imobi)
 ```
 The call to `setmobi` initializes the tracer name indices (`imobiX`) used to identify the tracers. E.g. `call setimobi('imobidin15',imobidin15,imobi)` sets the index for nitrogen-15 in dissolved inorganic nitrogen. Each call to `setimobi` increments `imobi` by one for use in the next call. 
 
-## mobi_driver(..., tnpzd, ..., src)
+### mobi_driver(..., tnpzd, ..., src)
 In UVic called by `tracer`.
 ```
 :
@@ -146,28 +146,31 @@ sbc(i,j,io2flx) = piston_o2*(o2sat - sbc(i,j,isso2))
 ```
 Calculation of air-sea carbon and oxygen fluxes and atmospheric CO<sub>2</sub>.
 
-# data
+## data
 Set size parameters for tracer arrays.
 ```
 :
 call get_tdsbc (...)    ! interpolates monthly atmospheric data (e.g. iron fluxes) to current time 
 :
 ```
-# size.h** (set size parameters for tracer arrays)
+## size.h
+Size parameters for tracer arrays.
 ```
 :
 nt = ...
 nsrc = ...
 :
 ```
-- **mw.h** (indices for tracer arrays)
+## mw.h
+Indices for tracer arrays.
 ```
 :
 iX = ...
 isX = ...
 :
 ```
-- **UVic_ESCM** (main program)
+## UVic_ESCM
+Main program.
 ```
 :
 call set_mom
@@ -185,7 +188,8 @@ enddo
 ```
 Main time stepping loop calls `gasbc`, `gosbc` and `mom`.
 
-- **mom** (main ocean model)
+## mom
+Main ocean model.
 ```
 :
 call setvbc (joff, js, je, is, ie)
@@ -194,7 +198,8 @@ call tracer (joff, jstrac, jetrac, is, ie)
 ```
 Calls setvbc and tracer.
 
-- **setvbc** (set vertical boundary conditions)
+## setvbc
+Set vertical boundary conditions.
 ```
 :
 stf(i,j,iX) = ...      ! surface tracer flux

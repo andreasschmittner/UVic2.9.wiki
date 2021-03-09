@@ -147,10 +147,15 @@ sbc(i,j,io2flx) = piston_o2*(o2sat - sbc(i,j,isso2))
 Calculation of air-sea carbon and oxygen fluxes and atmospheric CO<sub>2</sub>.
 
 ### data
-Set size parameters for tracer arrays.
 ```
 :
-call get_tdsbc (...)    ! interpolates monthly atmospheric data (e.g. iron fluxes) to current time 
+call get_tdsbc (...)    ! interpolates time-dependent forcing data (e.g. iron fluxes) to current time 
+:
+```
+### setdata
+```
+:
+call get_sbc (...)    ! interpolates monthly-climatology atmospheric forcing data (e.g. iron fluxes) to current time 
 :
 ```
 ### size.h

@@ -151,12 +151,9 @@ Calculation of air-sea carbon and oxygen fluxes and atmospheric CO<sub>2</sub>.
 :
 call get_tdsbc (...)    ! interpolates time-dependent forcing data (e.g. iron fluxes) to current time 
 :
-```
-### setdata
-```
-:
-call get_sbc (...)    ! interpolates monthly-climatology atmospheric forcing data (e.g. iron fluxes) to current time 
-:
+sbc(i,j,index) = wprev(n)*obc(i,j,n,iprevm(n))
+     &                   + wnext*obc(i,j,n,inextm(n))
+
 ```
 ### size.h
 Size parameters for tracer arrays.
@@ -220,6 +217,14 @@ Most input and output (IO) in UVic is through netcdf files. Input files are in t
 
 ## Input
 Some tracers require external input files. E.g. iron requires maps of surface iron fluxes associated with dust input (O_feflux.nc) and bottom fluxes associated with hydrothermal activities (O_fe_hydr.nc). Since hydrothermal fluxes don't depend on time they can be read in just once at the start of the run in **mobi_init**. Aeolian iron fluxes, on the other hand, depend on the month of year and thus are read in **data** using **get_tdsbc(..., s, o)**, which interpolates in time and allows for unit conversion by using a scalar (s) to multiply the input data and and offset to add to the input data (in this case there is no unit conversion since s=1 and o=0).
+
+### setdata
+```
+:
+call get_sbc (...)    ! initializes monthly-climatology ocean surface boundary conditions from data (e.g. iron fluxes) 
+:
+obc() = ...           ! obc is used in data (see above)
+```
 
 ## Output
 Netcdf output is done in two files: **mom_tsi.F** and **mom_tavg.F**. Both use netcdf routines such as `defvar` and `putvara` from **uvic_netcdf.F**. `defvar` is used to define variable names, units, axes and such, whereas `putvara` writes the variables to the netcdf file.

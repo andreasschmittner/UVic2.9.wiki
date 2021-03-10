@@ -2,3 +2,5 @@ To quickly start using the model you need two things: (1) the base code and (2) 
 
 Once you've downloaded the base code create your local directory. Examples are available [here (physics only)](https://github.com/OSU-CEOAS-Schmittner/UVic2.9-local) and [here (with BGC)](https://github.com/andreasschmittner/UVicMOBI_fct_npzd_o2_n_fe_ca_caco3_sed).
 
+In your local directory edit the mk.in file. Near the top you need to change the path to reflect the path to the base code on your local machine.
+

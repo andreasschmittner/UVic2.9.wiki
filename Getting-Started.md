@@ -1,1 +1,1 @@
-To quickly start using the model you need to have the base code and a local directory. The base code is available [here](../..). 
+To quickly start using the model you need two things: (1) the base code and (2) a local run directory. The base code is available [here](../..). 

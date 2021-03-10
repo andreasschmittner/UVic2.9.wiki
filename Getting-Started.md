@@ -1,1 +1,1 @@
-test
+To quickly start using the model you need to have the base code and a local directory. The base code is available [here](../..). 

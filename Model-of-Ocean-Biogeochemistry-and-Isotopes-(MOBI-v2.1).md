@@ -1,25 +1,24 @@
 The Model of Ocean Biogeochemistry and Isotopes is a unique tool for climate and ocean research. It simulates cycles of carbon, nutrients and isotopes and includes relatively simple plankton food web dynamics. It has been coupled to different physical models such as the [UVic model](http://terra.seos.uvic.ca/model/), the Transport Matrix Method [(TMM)](https://github.com/samarkhatiwala/tmm) and [Veros](https://veros-bgc.readthedocs.io/en/latest/).
 
-MOBI can be run in many different configurations as illustrated [here](http://people.oregonstate.edu/~schmita2/Models/MOBI/MOBI2.0.pdf). The most basic version is a simple NPZD model with one nutrient, one phytoplankton, one zooplankton and one detritus type. This version has 4 prognostic tracers and is fast, whereas the most complex and computationally expensive version has 30 prognostic tracers including three phytoplankton types, three nutrients (nitrate, phosphate and iron), dissolved organic matter, and isotopes of nitrogen and carbon. Many different intermediate configurations have also been tested as shown in bold font in MOBI's tree of possibilities. 
-![MOBI Tree](https://andreasschmittner.github.io/MOBI_tree.001.png)
+MOBI can be run in many different configurations as illustrated [here](http://people.oregonstate.edu/~schmita2/Models/MOBI/MOBI2.1.pdf). The most basic version is a simple NPZD model with one nutrient, one phytoplankton, one zooplankton and one detritus type. This version has 4 prognostic tracers and is fast, whereas the most complex and computationally expensive version has 33 prognostic tracers including three phytoplankton types, four inorganic nutrients (nitrate, phosphate, silicate and iron), dissolved organic matter, and isotopes of nitrogen and carbon. Many different intermediate configurations have also been tested as shown in bold font in MOBI's tree of possibilities. 
+![MOBI Tree](https://andreasschmittner.github.io/MOBI2.1_tree.001.png)
 
 # Options
-Different configurations can be created by switching on/off certain options. Some options depend on other options. E.g. nitrogen isotopes (<sup>15</sup>N) require the nitrogen option to be switched on. Nitrogen requires oxygen to calculate denitrification. Carbon and alkalinity (C/A) should be switched on together for a fully interactive carbon cycle. However, the carbon cycle can be run without biology, which results in an inorganic carbon model (small separate tree on the right). Thus, each researcher or group can run a custom configuration that fits her/his/their needs.  
+Different configurations can be created by switching on/off certain options. Some options depend on other options. E.g. nitrogen isotopes (<sup>15</sup>N) require the nitrogen option to be switched on. Nitrogen requires oxygen to calculate denitrification. Carbon and alkalinity (C/A) should be switched on together for a fully interactive carbon cycle. However, the carbon cycle can be run without biology, which results in an inorganic carbon model (small separate tree on the right). Thus, each researcher or group can run a custom configuration.
 
 MOBI works with C++ preprocessor commands that start with `# if defined OPTION` statements, which can be used to switch on and off parts of the code in the *.F files. Compiling the UVic model involves `mk e`, which uses options in the **mk.in** file to select code and copy it into the `\code` subdirectory. Currently there are the following MOBI related options available.
 ```
-O_npzd 
-O_npzd_alk
-O_npzd_caco3
-#O_kk_ballast
-O_npzd_nitrogen
-O_npzd_nitrogen_15
-O_npzd_iron
-O_npzd_iron_diagnostics
-#O_npzd_no_vflux
-O_npzd_o2
-O_save_npzd
-#O_npzd_extra_diagnostics
+O_mobi
+O_mobi_alk
+O_mobi_caco3
+O_mobi_o2
+O_mobi_nitrogen
+O_mobi_nitrogen_15
+O_mobi_silicon
+O_mobi_iron
+#O_mobi_no_vflux
+#O_save_mobi_fluxes
+#O_save_mobi_diagnostics
 
 #O_mtlm_carbon_13
 #O_mtlm_carbon_14
@@ -34,17 +33,17 @@ O_carbon
 In the above example from the **mk.in** file the options starting with a pound sign (#) are commented out and thus deactivated.
 
 # Basic Files and Code Structure
-MOBI code is contained in two files: **npzd_src.F** and **npzd.h**. 
+MOBI code is contained in two files: **mobi_src.F** and **mobi.h**. 
 
-**npzd.h** contains indices and parameters shared by different routines. An important parameter is the number of prognostic tracers *ntnpzd*.
+**mobi.h** contains indices and parameters shared by different routines. An important parameter is the number of prognostic tracers *ntnpzd*.
 ```
       parameter (ntnpzd = 4 ! po4, phyt, zoop, detr
 #if defined O_carbon
      &                  + 1 ! dic
 ```
-The code snippet above shows that the basic model version (with only `O_npzd` switched on) includes 4 prognostic tracers. Switching on `O_carbon` adds DIC (Dissolved Inorganic Carbon) as one additional tracer.
+The code snippet above shows that the basic model version (with only `O_mobi` switched on) includes 4 prognostic tracers. Switching on `O_carbon` adds DIC (Dissolved Inorganic Carbon) as one additional tracer.
 
-MOBI is structured as a vertical column model with three subroutines in **npzd_src.F**.
+MOBI is structured as a vertical column model with three subroutines in **mobi_src.F**.
 1. `mobi_init` initializes parameters and indices
 2. `mobi_driver` prepares and calls mobi_src for the whole water column
 3. `mobi_src` calculates sources and sink terms for one vertical grid box

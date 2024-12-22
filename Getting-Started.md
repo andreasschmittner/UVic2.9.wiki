@@ -9,6 +9,8 @@ Now edit the mk.in file. Near the top you need to change the *Version_Directory*
 To compile the model you'll need a fortran compiler installed on your machine. If you don't use an intel compiler you'll need to edit the mk.ver file in your version directories /run subdirectory. This is also where you can change compiler options.
 
 Now you should be able to compile by going to your local run directory and typing
-`mk e`
+`mk e`. The compilation proceeds in two steps: 
+1. evaluating the mk.in file the C pre-processor creates the /code subdirectory
+2. the fortran compiler uses that code to create the executable usually called `UVic_ESCM`.
 
 

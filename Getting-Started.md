@@ -6,12 +6,16 @@ Now edit the mk.in file. Near the top you need to change the *Version_Directory*
 
 `Version_Directory = /home/aschmitt/models/UVic2.9/git_test/myfork/UVic2.9`
 
-To compile the model you'll need a fortran compiler installed on your machine. If you don't use an intel compiler you'll need to edit the mk.ver file in your version directories /run subdirectory. This is also where you can change compiler options.
+To compile the model you'll need a fortran compiler installed on your machine. If you don't use an intel compiler you'll need to edit the mk.ver file in your version directorie's /run subdirectory. This is also where you can change compiler options.
 
 Now you should be able to compile by going to your local run directory and typing
 `mk e`. The compilation proceeds in two steps: 
 1. evaluating the mk.in file the C pre-processor creates the /code subdirectory
 2. the fortran compiler uses that code to create the executable usually called `UVic_ESCM`.
-If anything goes wrong during the compilation look in the `mk.log` file for error messages.
+If anything goes wrong during the compilation look in the `mk.log` file for error messages. Fix the errors are recompile using `mk e`.
+
+If the compilation was successful you'll see the executable appear.
+
+To run the model you may want to edit the `control.in` file to specify things like run time (`runlen`) and output frequency (`tsiint` and `timavgint`). The averaging time of the output files is set by `tsiper` and `timavgper`)
 
 

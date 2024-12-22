@@ -16,6 +16,6 @@ If anything goes wrong during the compilation look in the `mk.log` file for erro
 
 If the compilation was successful you'll see the executable appear.
 
-To run the model you may want to edit the `control.in` file to specify things like run time (`runlen`) and output frequency (`tsiint` and `timavgint`). The averaging time of the output files is set by `tsiper` and `timavgper`)
+To run the model you may want to edit the `control.in` file to specify things like run time (`runlen`) and output frequency (`tsiint` and `timavgint`). The averaging time of the output files is set by `tsiper` and `timavgper`). Other more frequently updated parameters in `control.in` are `init` (use _true_ if you want to start from scratch and _false_ if you restart from a previous run).
 
 

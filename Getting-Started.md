@@ -16,6 +16,11 @@ If anything goes wrong during the compilation look in the `mk.log` file for erro
 
 If the compilation was successful you'll see the executable appear.
 
-To run the model you may want to edit the `control.in` file to specify things like run time (`runlen`) and output frequency (`tsiint` and `timavgint`). The averaging time of the output files is set by `tsiper` and `timavgper`). Other more frequently updated parameters in `control.in` are `init` (use _true_ if you want to start from scratch and _false_ if you restart from a previous run).
+Before you run the model you may want to edit the `control.in` file to specify things like run time (`runlen`) and output frequency (`tsiint` and `timavgint`). The averaging time of the output files is set by `tsiper` and `timavgper`). Other more frequently updated parameters in `control.in` are `init` (use _true_ if you want to start from scratch and _false_ if you restart from a previous run), `restrt` (use _true_ if you want to write a restart file at the end of your run) and `restint`, which specifies the frequency of restart files output.
+
+To run you could simply type `UVic_ESCM > pr` on the command line or if you work on a cluster like me you may need a script that submits a job to the queue. 
+
+Once the executable is running you'll get output written into the `pr` file and after a while you should also see results in the `tsi` and `tavg` files accumulating. You can check the progress by typing `tail pr` to look at the end of the `pr` file.
+
 
 

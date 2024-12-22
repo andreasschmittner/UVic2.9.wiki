@@ -12,5 +12,6 @@ Now you should be able to compile by going to your local run directory and typin
 `mk e`. The compilation proceeds in two steps: 
 1. evaluating the mk.in file the C pre-processor creates the /code subdirectory
 2. the fortran compiler uses that code to create the executable usually called `UVic_ESCM`.
+If anything goes wrong during the compilation look in the `mk.log` file for error messages.
 
 

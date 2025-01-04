@@ -3,7 +3,8 @@ To quickly start using the model you need two things: (1) the [base code](https:
 Make sure the mk script is in your paths settings. I have it in /usr/local/models/UVic_ESCM and in my .bashrc I have this line included: `export PATH=$PATH:/usr/local/models/UVic_ESCM`. This way, when you type `mk` from any directory you should get a description of the `mk` utility, which is similar to `make`.
 
 You may also need to modify the `mk.ver` file, which is in the `run` directory of the base code. This file contains the compiler commands. In my case the relevant block looks like this:
-`# linux
+
+# linux
 Preprocessor_linux = /lib/cpp -traditional -P -C
 Module_Extension_linux = mod
 Run_File_linux = run/run_pbs
@@ -13,7 +14,8 @@ Compiler_F_linux = ifort -r8 -O3 -warn nouncalled -c
 Compiler_f_linux = ifort -r8 -O3 -warn nouncalled -c
 Compiler_F90_linux = ifort -r8 -O3 -warn nouncalled -FR -c
 Compiler_f90_linux = ifort -r8 -O3 -warn nouncalled -FR -c
-Linker_linux = ifort -r8 -O3 -warn nouncalled -o`
+Linker_linux = ifort -r8 -O3 -warn nouncalled -o
+
 
 Next create your local directory. Examples are available [here (physics only)](https://github.com/OSU-CEOAS-Schmittner/UVic2.9-local) and [here (with BGC)](https://github.com/andreasschmittner/UVicMOBI_fct_npzd_o2_n_fe_ca_caco3_sed). Theoretically you may only need an mk.in file to start with. But while this may work it would create a model that may be untested. If you want to reproduce previous results you also need the same input data files, which are in the /data directory, and the control.in file, which contains parameters that are read at runtime. So, the bare minimum you typically need to start a new run is the mk.in and control.in files and the data directory.
 

@@ -2,7 +2,7 @@ To quickly start using the model you need two things: (1) the [base code](https:
 
 Make sure the mk script is in your paths settings. I have it in /usr/local/models/UVic_ESCM and in my .bashrc I have this line included: `export PATH=$PATH:/usr/local/models/UVic_ESCM`. This way, when you type `mk` from any directory you should get a description of the `mk` utility, which is similar to `make`.
 
-You may also need to modify the `mk.ver` file, which is in the `run` directory of the base code. This file contains the compiler commands. In my case the relevant block looks like this:
+You may also need to modify the `mk.ver` file, which is in the `run` directory of the base code. This file contains the compiler commands. In my case, I use the intel compiler (ifort), the relevant block looks like this:
 ```
 # linux
 Preprocessor_linux = /lib/cpp -traditional -P -C
@@ -16,6 +16,8 @@ Compiler_F90_linux = ifort -r8 -O3 -warn nouncalled -FR -c
 Compiler_f90_linux = ifort -r8 -O3 -warn nouncalled -FR -c
 Linker_linux = ifort -r8 -O3 -warn nouncalled -o
 ```
+`cpp` is the C preprocessor, which is used to create different versions of code using options, which are listed in the `mk.in` file.
+
 Next create your local directory. Examples are available [here (physics only)](https://github.com/OSU-CEOAS-Schmittner/UVic2.9-local) and [here (with BGC)](https://github.com/andreasschmittner/UVicMOBI_fct_npzd_o2_n_fe_ca_caco3_sed). Theoretically you may only need an mk.in file to start with. But while this may work it would create a model that may be untested. If you want to reproduce previous results you also need the same input data files, which are in the /data directory, and the control.in file, which contains parameters that are read at runtime. So, the bare minimum you typically need to start a new run is the mk.in and control.in files and the data directory.
 
 Now edit the mk.in file. Near the top you need to change the *Version_Directory*, which is the path to the base code on your local machine. In my case the base code is at `/home/aschmitt/models/UVic2.9/git_test/myfork/UVic2.9`, so the first line in the mk.in file looks like this:

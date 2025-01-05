@@ -19,7 +19,7 @@ Compiler_Default_F90 = ifort -r8 -O3 -warn nouncalled -FR -c
 Compiler_Default_f90 = ifort -r8 -O3 -warn nouncalled -FR -c
 Linker_Default = ifort -r8 -O3 -warn nouncalled -o
 ```
-`cpp` is the C preprocessor, which is used to create different versions of code using options, which are listed in the `mk.in` file. You notice that the netcdf library is used. So, that must also be installed.
+`cpp` is the C preprocessor, which is used to create different versions of code using options, which are listed in the `mk.in` file. You notice that the netcdf library is used, which must be installed.
 
 Next create your local directory. Examples are available [here (physics only)](https://github.com/OSU-CEOAS-Schmittner/UVic2.9-local) and [here (with BGC)](https://github.com/andreasschmittner/UVicMOBI_fct_npzd_o2_n_fe_ca_caco3_sed). Theoretically you may only need an mk.in file to start with. But while this may work it would create a model that may be untested. If you want to reproduce previous results you also need the same input data files, which are in the /data directory, and the control.in file, which contains parameters that are read at runtime. So, the bare minimum you typically need to start a new run is the mk.in and control.in files and the data directory.
 

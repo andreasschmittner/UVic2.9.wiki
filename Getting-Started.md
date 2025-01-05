@@ -1,4 +1,4 @@
-To quickly start using the model you need two things: (1) the [base code](https://github.com/OSU-CEOAS-Schmittner/UVic2.9) and (2) a local run directory. Click on the base code link to download it. 
+To quickly start using the model you need two things: (1) the [base code](https://github.com/OSU-CEOAS-Schmittner/UVic2.9) and (2) a local run directory. Click on the base code link to download it. You also need the following installed on your system: perl, a fortran compiler, a C preproessor, and a netcdf library.
 
 Make sure the mk script is in your paths settings. I have it in /usr/local/models/UVic_ESCM and in my .bashrc I have this line included: `export PATH=$PATH:/usr/local/models/UVic_ESCM`. This way, when you type `mk` from any directory you should get a description of the `mk` utility, which is similar to `make`. `mk` is written in `perl`, so you need `perl` installed on your system. You also need a fortran compiler installed on your system.
 

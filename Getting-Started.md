@@ -4,19 +4,22 @@ Make sure the mk script is in your paths settings. I have it in /usr/local/model
 
 You may also need to modify the `mk.ver` file, which is in the `run` directory of the base code. This file contains the compiler commands. In my case, I use the intel compiler (ifort), the relevant block looks like this:
 ```
-# linux
-Preprocessor_linux = /lib/cpp -traditional -P -C
-Module_Extension_linux = mod
-Run_File_linux = run/run_pbs
-Libraries_Directory_linux = lib_linux
-# intel linux compiler
-Compiler_F_linux = ifort -r8 -O3 -warn nouncalled -c
-Compiler_f_linux = ifort -r8 -O3 -warn nouncalled -c
-Compiler_F90_linux = ifort -r8 -O3 -warn nouncalled -FR -c
-Compiler_f90_linux = ifort -r8 -O3 -warn nouncalled -FR -c
-Linker_linux = ifort -r8 -O3 -warn nouncalled -o
+#set defaults for any UNSET variables that may be OSTYPE or HOST dependent
+Option_Prefix_Default = -D
+#Preprocessor_Default = /lib/cpp -traditional -P -C
+Preprocessor_Default = /lib/cpp -P
+Module_Extension_Default = mod
+Run_File_Default = run/run
+Libraries_Default = -lnetcdf
+Libraries_Directory_Default = lib_linux
+Libraries_Directory_Prefix_Default = -L
+Compiler_Default_F = ifort -r8 -O3 -warn nouncalled -c
+Compiler_Default_f = ifort -r8 -O3 -warn nouncalled -c
+Compiler_Default_F90 = ifort -r8 -O3 -warn nouncalled -FR -c
+Compiler_Default_f90 = ifort -r8 -O3 -warn nouncalled -FR -c
+Linker_Default = ifort -r8 -O3 -warn nouncalled -o
 ```
-`cpp` is the C preprocessor, which is used to create different versions of code using options, which are listed in the `mk.in` file.
+`cpp` is the C preprocessor, which is used to create different versions of code using options, which are listed in the `mk.in` file. You notice that the netcdf library is used. So, that must also be installed.
 
 Next create your local directory. Examples are available [here (physics only)](https://github.com/OSU-CEOAS-Schmittner/UVic2.9-local) and [here (with BGC)](https://github.com/andreasschmittner/UVicMOBI_fct_npzd_o2_n_fe_ca_caco3_sed). Theoretically you may only need an mk.in file to start with. But while this may work it would create a model that may be untested. If you want to reproduce previous results you also need the same input data files, which are in the /data directory, and the control.in file, which contains parameters that are read at runtime. So, the bare minimum you typically need to start a new run is the mk.in and control.in files and the data directory.
 
